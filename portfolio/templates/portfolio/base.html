@@ -1,68 +1,100 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}Portfolio | Vaibhao Hatwar{% endblock %}</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Vaibhao Hatwar | Portfolio{% endblock %}</title>
 
-    <!-- Bootstrap CSS CDN -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  >
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'portfolio/style.css' %}" />
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-lg bg-light shadow-sm">
-      <div class="container">
-        <a class="navbar-brand fw-bold" href="{% url 'home' %}"
-          >Vaibhao Hatwar</a
-        >
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'home' %}">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'about' %}">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'projects' %}">Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{% url 'contact' %}">Contact</a>
-            </li>
-          </ul>
-        </div>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'portfolio/style.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'home' %}">Vaibhao Hatwar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}" href="{% url 'projects' %}">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a>
+          </li>
+        </ul>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <!-- 🧩 Page content -->
-    <div class="container mt-4">{% block content %} {% endblock %}</div>
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+    <div class="container">
+      {% block content %}
+      
+      <!-- Hero Section -->
+      <div class="hero-section text-center my-5">
+        <h1 class="fw-bold">Welcome to My Portfolio</h1>
+        <p class="lead">
+          I’m <strong>Vaibhao Hatwar</strong> — a Full Stack Developer passionate about crafting clean, functional web apps.
+        </p>
+        <div class="my-3">
+          <a href="mailto:vaibhaohatwar@gmail.com" class="btn btn-primary">Email</a>
+          <a href="https://www.linkedin.com/in/vaibhao-hatwar" target="_blank" class="btn btn-outline-primary">LinkedIn</a>
+          <a href="https://github.com/VaibhaoHatwar" target="_blank" class="btn btn-outline-dark">GitHub</a>
+        </div>
+        <p class="footer-quote mt-4">अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते</p>
+      </div>
 
-    <!-- Footer -->
-    <footer class="text-center mt-5 mb-3 text-muted">
-      <small>© 2025 Vaibhao Hatwar | Built with Django & Bootstrap</small>
-    </footer>
+      {% endblock %}
+    </div>
+  </main>
 
-    <!-- Bootstrap JS -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
-  </body>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container text-center">
+      <h6 class="footer-name">© Vaibhao Hatwar</h6>
+      <p class="footer-desc">
+        Self-taught MERN & Django Developer · Building projects in public 🚀
+      </p>
+      <div class="footer-links mb-2">
+        <a href="mailto:vaibhaohatwar@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/vaibhao-hatwar" target="_blank">LinkedIn</a>
+        <a href="https://github.com/VaibhaoHatwar" target="_blank">GitHub</a>
+      </div>
+      <p class="footer-quote">अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+
+</body>
 </html>
