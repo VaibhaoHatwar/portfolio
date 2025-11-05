@@ -1,0 +1,26 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}About Me | Vaibhao Hatwar{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+  <h1 class="text-primary mb-4">About Me</h1>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <img src="{% static 'portfolio/images/vaibhao-profile.png' %}" 
+           class="rounded-circle mb-3" 
+           alt="Vaibhao Hatwar" 
+           width="180" height="180">
+      <h3 class="fw-bold">Vaibhao Hatwar</h3>
+      <p class="text-muted">Full Stack Web Developer | Mechanical Engineer</p>
+      <p>
+        I am passionate about building modern, responsive, and efficient web applications using
+        <strong>MERN</strong> and <strong>Django</strong>. My journey started from mechanical engineering,
+        but I found joy in solving coding challenges and designing scalable web systems.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
