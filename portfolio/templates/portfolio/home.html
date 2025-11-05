@@ -1,11 +1,38 @@
 {% extends 'portfolio/base.html' %}
+{% load static %}
 
 {% block title %}Home | My Portfolio{% endblock %}
 
 {% block content %}
-<div class="my-5 text-center">
-  <h1 class="display-4 text-primary">Welcome to My Portfolio</h1>
-  <p class="lead mt-3">I’m Vaibhao Hatwar — a Full Stack Developer passionate about crafting clean, functional web apps.</p>
-  <a href={% url 'projects' %} class="btn btn-outline-primary mt-3">View My Projects</a>
-</div>
+  <!-- Hero Section -->
+  <div class="my-5 text-center">
+    <h1 class="display-4 text-primary">Welcome to My Portfolio</h1>
+    <p class="lead mt-3">
+      I’m Vaibhao Hatwar — a Full Stack Developer passionate about crafting clean, functional web apps.
+    </p>
+
+    <!-- Buttons under hero -->
+    <div class="my-3">
+      <a href="mailto:vaibhaohatwar@gmail.com" class="btn btn-primary">Email</a>
+      <a href="https://www.linkedin.com/in/vaibhao-hatwar" target="_blank" class="btn btn-outline-primary">LinkedIn</a>
+      <a href="https://github.com/VaibhaoHatwar" target="_blank" class="btn btn-outline-dark">GitHub</a>
+    </div>
+
+    <!-- Quote -->
+    <p class="footer-quote mt-4" style="font-family: 'Tiro Devanagari Hindi', serif; color: #b8860b;">
+      अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते
+    </p>
+  </div>
+
+  <!-- Projects Section -->
+  <h2 class="text-center fw-bold mb-3">My Projects</h2>
+  <p class="text-center text-muted mb-4">
+    Here are some of my featured projects built while learning MERN and Django.
+  </p>
+
+  {% include 'portfolio/projects_preview.html' %}
+
+  <div class="text-center my-4">
+    <a href="{% url 'projects' %}" class="btn btn-primary">View All Projects</a>
+  </div>
 {% endblock %}

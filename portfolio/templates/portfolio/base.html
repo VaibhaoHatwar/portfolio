@@ -2,8 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}Vaibhao Hatwar | Portfolio{% endblock %}</title>
 
   <!-- Bootstrap CSS -->
@@ -12,15 +12,18 @@
     rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
     crossorigin="anonymous"
-  >
+  />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
 
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="{% static 'portfolio/style.css' %}">
+  <link rel="stylesheet" href="{% static 'portfolio/style.css' %}" />
 </head>
 <body class="d-flex flex-column min-vh-100">
 
@@ -54,21 +57,7 @@
   <main class="flex-grow-1">
     <div class="container">
       {% block content %}
-      
-      <!-- Hero Section -->
-      <div class="hero-section text-center my-5">
-        <h1 class="fw-bold">Welcome to My Portfolio</h1>
-        <p class="lead">
-          I’m <strong>Vaibhao Hatwar</strong> — a Full Stack Developer passionate about crafting clean, functional web apps.
-        </p>
-        <div class="my-3">
-          <a href="mailto:vaibhaohatwar@gmail.com" class="btn btn-primary">Email</a>
-          <a href="https://www.linkedin.com/in/vaibhao-hatwar" target="_blank" class="btn btn-outline-primary">LinkedIn</a>
-          <a href="https://github.com/VaibhaoHatwar" target="_blank" class="btn btn-outline-dark">GitHub</a>
-        </div>
-        <p class="footer-quote mt-4">अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते</p>
-      </div>
-
+      <!-- Each page fills this block -->
       {% endblock %}
     </div>
   </main>
