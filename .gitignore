@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+env/
+
+# Django stuff
+db.sqlite3
+
+# Environment variables
+.env
+
+# VSCode or IDE files
+.vscode/
+.idea/
+
+# Migrations (optional if you recreate db)
+*/migrations/__pycache__/
